@@ -58,6 +58,7 @@ where 'Commands' is a class where you define the operations that you want to all
 You can work with the same instance preserving state.
 (Subsequent calls write on the same instance instead of creating a new one each time)
 
+````c#
     static void Main( string[] args )
     {
         //--name "John Smith"
@@ -76,15 +77,17 @@ You can work with the same instance preserving state.
         public string Name { get; set; }
         public int Age { get; set; }
     }
-    
+````   
+
 You can call the following utility method to setup an infinite loop reading and parsing args:
 
   - Creating a new instance each time:
-
+````c#
         ConsoleLoop.Start<UserInfo>( args, parsed =>
         {
             //do what you want with your strongly-type parsed args
         } );
+````
 
   - Writing on the same instance:     
 
