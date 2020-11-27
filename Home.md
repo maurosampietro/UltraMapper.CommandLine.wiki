@@ -91,6 +91,7 @@ You can call the following utility method to setup an infinite loop reading and 
 
   - Writing on the same instance:     
 
+````c#
         static void Main( string[] args )
         {
             var userInfo = new UserInfo();
@@ -99,12 +100,14 @@ You can call the following utility method to setup an infinite loop reading and 
                 //do what you want with your strongly-type parsed args
             } );
         }
-   
+````
+
 ## Set property
   
   Conversion from string to any primitive type is supported.
   Complex types, collections and collections of complex types are supported too.
   
+````c#
       static void Main( string[] args )
       {
           var userInfo = CommandLine.Instance.Parse<UserInfo>( args );
@@ -123,6 +126,7 @@ You can call the following utility method to setup an infinite loop reading and 
           }
           public BankAccountInfo BankAccount { get; set; }
       }
+````
          
 You can set multiple properties with a single commandline just by separating each command with a whitespace like this:    
     --name "John Smith" --age 26 --ismarried --bankaccount (aa5500001123 1500,50)
@@ -155,6 +159,7 @@ UltraMapper.CommandLine allows you to call methods directly, avoiding a whole lo
 and virtually eliminating the need to define properties at Commands class level altogether, 
 since you can define a method taking as input as many params as you want.
 
+````c#
     public class Commands
     {
         //call example from commandline: --opendir C:\
@@ -170,10 +175,12 @@ since you can define a method taking as input as many params as you want.
                 Process.Start( path );
         }       
     }
+````
     
  If a method takes too many parameters as input and you want to organize them in a better way
  you can define a new class and work with it. Complex types and collections of comple types are fully supported.
  
+````c#
     public class Commands
     {
         public class MoveParams
@@ -195,6 +202,7 @@ since you can define a method taking as input as many params as you want.
                 Console.WriteLine( $"moving file from '{item.From}' to '{item.To}'" );
         }
     }
+````
 
 ## Default parser syntax:
  
