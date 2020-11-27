@@ -10,7 +10,7 @@ UltraMapper.CommandLine will drastically simplify your code: just define the ope
 
 Example:
     
-````
+````c#
     //--opendir "C:\my folder"
 
     static void Main( string[] args )
@@ -42,6 +42,7 @@ All of the examples use the default built-in syntax. Read more about the syntax 
 In order to parse and execute your args commands you need to call CommandLine.Instance.Parse<Commands>( args )
 where 'Commands' is a class where you define the operations that you want to allow at commandline level.
 
+````c#
     static void Main( string[] args )
     {
         //Creates a new instance of type UserInfo and writes on it
@@ -52,6 +53,7 @@ where 'Commands' is a class where you define the operations that you want to all
     {
         ...
     }
+````
     
 You can work with the same instance preserving state.
 (Subsequent calls write on the same instance instead of creating a new one each time)
