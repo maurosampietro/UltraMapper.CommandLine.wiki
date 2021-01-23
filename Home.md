@@ -133,8 +133,9 @@ To take full advantage of the features provided by UltraMapper.Command Line, a n
     Non-named params must be provided in a exact order, before any named param.    
     Named params can be provived in any order, but they all must appear after non-named params.    
     The default order is:     
-             * for complex-types: members definition order
-             * for methods: params definition order
+
+       * for complex-types: members definition order    
+       * for methods: params definition order
 
     You can override the definition order by setting the property 'Order' via the 'OptionAttribute' of each member.    
   
