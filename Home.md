@@ -1,18 +1,13 @@
 # UltraMapper.CommandLine
 
-THIS DOCUMENTATION IS A WORK IN PROGRESS. BE PATIENT [2020-NOV-24].
-
-Parse commandline args and map values to primitive and non-primitive user-defined types (eg: your classes, here after called 'complex types').
-Set properties and invoke methods automatically, passing as arguments any number of parameters. 
-IEnumerable, List and arrays are supported
-
-UltraMapper.CommandLine will drastically simplify your code: just define the operations you want to be available in the 'commands' class.
+This library helps you with the process of parsing and mapping commandline arguments to strongly-typed objects.    
+Mapping is supported for primitive and non-primitive user-defined types (here after called 'complex-types').    
+Both properties and methods defined in a 'Commands class' can be called/assigned using a specific command-line syntax.    
 
 Example:
     
 ````c#
-    //--opendir "C:\my folder"
-
+    
     static void Main( string[] args )
     {
         CommandLine.Instance.Parse<Commands>( args );
@@ -20,6 +15,7 @@ Example:
     
     public class Commands
     {
+        //--opendir "C:\my folder"
         public void OpenDir( string path )
         {
             Process.Start( path );
@@ -27,20 +23,26 @@ Example:
     }
 ````    
     
-You can directly set properties and call methods taking as arguments as many parameters as you want, 
+You can set properties and call methods taking as arguments as many parameters as you want, 
 built-in types (eg: bool, int, double, string, etc..), complex user defined types (eg: your classes)
 and collections of built-in and user-defined types.
 
 UltraMapper.CommandLine is powered by UltraMapper which uses Expressions to <b>generate the code</b> needed to deal with your commands, instead of Reflection, to guarantee good performances.
 
-
-
 ## Getting started
 
 All of the examples use the default built-in syntax. Read more about the syntax here.
 
+### Commands class
+
+The main object you will map on it's called the 'Commands' class.   
+A Commands class is a normal class containing all of the properties you need to set and all of the methods you need to call from the commandline.
+    
+As a consequence of supporting calls to methods directly, a 'Commands' class should only define methods.    
+Those methods would be directly related to the operations you intend to make available at commandline level.   
+
 In order to parse and execute your args commands you need to call CommandLine.Instance.Parse<Commands>( args )
-where 'Commands' is a class where you define the operations that you want to allow at commandline level.
+where 'Commands' is the Commands class.
 
 ````c#
     static void Main( string[] args )
