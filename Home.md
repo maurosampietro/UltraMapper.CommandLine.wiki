@@ -102,6 +102,40 @@ You can call the following utility method to setup an infinite loop reading and 
         }
 ````
 
+## Default parser syntax:
+ 
+To take full advantage of the features provided by UltraMapper.Command Line, a new syntax, fundamentally different from [Unix geopt](https://en.wikipedia.org/wiki/Getopt), had to be developed.
+
+  - --<commmandName> a <b>double dash</b> indentifies a command (a command is a method or property defined at Commands class level)      
+    example: --close
+    
+  - <b>Whitespaces</b> characters delimit commmands and values       
+  example: --move C:\Temp\file.txt C:\Archive\file.txt 
+
+      In the example above we have a command called 'move' and 2 parameters 'C:\temp\file.txt' and 'C:\Archive\file.txt'     
+
+  - <b>Double quotes</b> escape special characters, including whitespaces.      
+  example: --move "C:\folder with spaces in the name\file.txt" C:\Archive\file.txt 
+
+      In the example above we have a command called 'move' and 2 parameters 'C:\folder with spaces in the name\file.txt' and 'C:\Archive\file.txt'     
+        
+  - if your param is a complex type, <b>round brackets</b> identifies the object      
+  example: --sum ()
+    
+  - If your param is a collection <b>square brackets</b> identifies the collection       
+  example: --sum [1 2 3 4 5]    
+    
+  - <b>Collections of complex types</b> are supported, recursively, without limits     
+  example: --sum [ (a b) (c d) (e f) ]    
+  
+  - Parameters can be specified indicating the param name.
+    Named params must appear after non-named params.
+    Non-named params must be provided in a exact order.
+    The default order is your class' members definition order.
+    You can override the definition order by setting the property 'Order' via the 'OptionAttribute' of each member.
+  
+
+
 ## Set property
   
   Conversion from string to any primitive type is supported.
@@ -202,38 +236,7 @@ For security reasons only methods defined at Commands class level can be called 
     }
 ````
 
-## Default parser syntax:
- 
-To take full advantage of the features provided by UltraMapper.Command Line, a new syntax, fundamentally different from [Unix geopt](https://en.wikipedia.org/wiki/Getopt), had to be developed.
 
-  - --<commmandName> a <b>double dash</b> indentifies a command (a command is a method or property defined at Commands class level)      
-    example: --close
-    
-  - <b>Whitespaces</b> characters delimit commmands and values       
-  example: --move C:\Temp\file.txt C:\Archive\file.txt 
-
-      In the example above we have a command called 'move' and 2 parameters 'C:\temp\file.txt' and 'C:\Archive\file.txt'     
-
-  - <b>Double quotes</b> escape special characters, including whitespaces.      
-  example: --move "C:\folder with spaces in the name\file.txt" C:\Archive\file.txt 
-
-      In the example above we have a command called 'move' and 2 parameters 'C:\folder with spaces in the name\file.txt' and 'C:\Archive\file.txt'     
-        
-  - if your param is a complex type, <b>round brackets</b> identifies the object      
-  example: --sum ()
-    
-  - If your param is a collection <b>square brackets</b> identifies the collection       
-  example: --sum [1 2 3 4 5]    
-    
-  - <b>Collections of complex types</b> are supported, recursively, without limits     
-  example: --sum [ (a b) (c d) (e f) ]    
-  
-  - Parameters can be specified indicating the param name.
-    Named params must appear after non-named params.
-    Non-named params must be provided in a exact order.
-    The default order is your class' members definition order.
-    You can override the definition order by setting the property 'Order' via the 'OptionAttribute' of each member.
-  
 ## Multiple advancements compared to other similar projects include:
 
   - The ability to invoke a method directly:
