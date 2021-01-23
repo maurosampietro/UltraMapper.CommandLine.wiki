@@ -1,7 +1,9 @@
 # UltraMapper.CommandLine
 
 This library helps you with the process of **parsing** and **mapping** commandline **arguments** to **strongly-typed objects**.        
-Mapping is supported for **primitive** and **built-in types** (eg: bool, int, double, string, etc..) and **complex-types** such as **collections **and **user-defined types**.       
+
+Mapping is supported for **primitive** and **built-in types** (eg: bool, int, double, string, etc..), **complex-types** such as **collections** (eg: array IList, IEnumerable) and **user-defined types**.       
+
 Both **properties** and **methods** defined in a 'Commands' class can be called/assigned using a specific command-line syntax.    
 
 Example:
