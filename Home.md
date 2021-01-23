@@ -300,6 +300,9 @@ For security reasons only methods defined at Commands class level can be called 
         //Open method gets executed on parse
         AutoParser.Instance.Parse<Commands>( args );      
 
+## OptionAttribute
+
+
 
 ## Provide your very own syntax!
 You can provide and use a new syntax along with UltraMapper.CommandLine by implementing ICommandParser.
