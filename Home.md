@@ -153,8 +153,9 @@ is equivalent to
 ## Method call
 
 Other than setting properties, UltraMapper.CommandLine also allows you to call methods directly.
-For security reasons only methods defined at Commands class level can be called directly.
 
+Methods can be called directly only if void, non abstract, non generic.    
+For security reasons only methods defined at Commands class level can be called directly.
 
 ````c#
     public class Commands
@@ -313,14 +314,6 @@ You can also provide a new helper by implementing an IHelpProvider. A few rules 
 
 - Works with with properties and methods but not with fields.
 - Value types are not supported.
-- Method calls are only supported if the method is defined in the 'Commands' class: you cannot call a parameter's method!
-- Methods can be called directly only if void, non abstract, non generic.    
 
-## How can you contribute?
-
-- Support standard command line dialects:
-    
-    I had to come up with a new syntax in order to support the identification of complex types and collections, however it would also be nice to support other commandline dialects and JSON (even if some UltraMapper.CommandLine features would not be available to them).
-    You can try and write a JSON parser by implementing the IParser interface. (Feel free to write me to ask details)
 
 
