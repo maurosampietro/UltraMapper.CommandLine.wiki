@@ -1,8 +1,8 @@
 # UltraMapper.CommandLine
 
 This library helps you with the process of **parsing** and **mapping** commandline **arguments** to **strongly-typed objects**.    
-Mapping is supported for **primitive** and **non-primitive user-defined types** (here after called 'complex-types').    
-Both **properties** and **methods** defined in a 'Commands class' can be called/assigned using a specific command-line syntax.    
+Mapping is supported for **primitive** and **built-in types** (eg: bool, int, double, string, etc..) and **complex-types** such as **collections **and **user-defined types**.    
+Both **properties** and **methods** defined in a 'Commands' class can be called/assigned using a specific command-line syntax.    
 
 Example:
     
@@ -23,9 +23,6 @@ Example:
     }
 ````    
     
-You can set properties and call methods taking as arguments **primitive **and **built-in types** (eg: bool, int, double, string, etc..) 
-and **complex-types** such as **collections **and **user-defined types**.
-
 UltraMapper.CommandLine is powered by UltraMapper which uses Expressions to <b>generate the code</b> needed to deal with your commands, instead of Reflection, to guarantee good performances.
 
 ## Getting started
