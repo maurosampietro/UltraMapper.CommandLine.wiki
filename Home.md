@@ -152,12 +152,9 @@ is equivalent to
     
 ## Method call
 
-While other commandline parser libraries only allow you to set properties (and thus force you to set up fake flags
-indicating what methods to call, and, more importantly, force you to write the logic responsible of executing the relevant methods);
+Other than setting properties, UltraMapper.CommandLine also allows you to call methods directly.
+For security reasons only methods defined at Commands class level can be called directly.
 
-UltraMapper.CommandLine allows you to call methods directly, avoiding a whole lot messy boilerplate code, 
-and virtually eliminating the need to define properties at Commands class level altogether, 
-since you can define a method taking as input as many params as you want.
 
 ````c#
     public class Commands
@@ -206,16 +203,22 @@ since you can define a method taking as input as many params as you want.
 
 ## Default parser syntax:
  
-  - --<commmandName> a <b>double dash</b> indentifies a command      
+To take full advantage of the features provided by UltraMapper.Command Line, a new syntax, fundamentally different from [Unix geopt](https://en.wikipedia.org/wiki/Getopt), had to be developed.
+
+  - --<commmandName> a <b>double dash</b> indentifies a command (a command is a method or property defined at Commands class level)      
     example: --close
     
   - <b>Whitespaces</b> characters delimit commmands and values       
   example: --move C:\Temp\file.txt C:\Archive\file.txt 
-    
+
+      In the example above we have a command called 'move' and 2 parameters 'C:\temp\file.txt' and 'C:\Archive\file.txt'     
+
   - <b>Double quotes</b> escape special characters, including whitespaces.      
   example: --move "C:\folder with spaces in the name\file.txt" C:\Archive\file.txt 
+
+      In the example above we have a command called 'move' and 2 parameters 'C:\folder with spaces in the name\file.txt' and 'C:\Archive\file.txt'     
         
-  - if your param is a complex type, <b>round brackets</b> identies the object      
+  - if your param is a complex type, <b>round brackets</b> identifies the object      
   example: --sum ()
     
   - If your param is a collection <b>square brackets</b> identifies the collection       
@@ -227,8 +230,8 @@ since you can define a method taking as input as many params as you want.
   - Parameters can be specified indicating the param name.
     Named params must appear after non-named params.
     Non-named params must be provided in a exact order.
-    By default the order is the definition order of your params inside your commands class.
-    You can override the definition order by setting the property 'Order' via the 'Option' attribute.
+    The default order is your class' members definition order.
+    You can override the definition order by setting the property 'Order' via the 'OptionAttribute' of each member.
   
 ## Multiple advancements compared to other similar projects include:
 
