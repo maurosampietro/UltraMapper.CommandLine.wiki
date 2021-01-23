@@ -130,11 +130,25 @@ To take full advantage of the features provided by UltraMapper.Command Line, a n
   example: --sum [ (a b) (c d) (e f) ]    
   
   - Parameters can be specified indicating the param name.    
-    Named params must appear after non-named params.    
-    Non-named params must be provided in a exact order.    
-    The default order is your class' members definition order.    
+    Non-named params must be provided in a exact order, before any named param.    
+    Named params can be provived in any order, but they all must appear after non-named params.    
+    The default order is:
+             - for complex-types: members definition order
+             - for methods: params definition order
+
     You can override the definition order by setting the property 'Order' via the 'OptionAttribute' of each member.    
   
+   Example:
+
+````c#
+        public class Commands
+        {
+            public void Move( string from, string to ){ ... }
+        }
+
+        //--move from="C:\text.txt" to="C:\subfolder\text.txt"";   
+````
+     
 
 ## Set property
   
