@@ -33,27 +33,29 @@ All of the examples use the [default built-in syntax](https://github.com/maurosa
 The main object you will map on it's called the 'Commands' class.   
 A Commands class is a normal class containing all of the properties you need to set and all of the methods you need to call from the commandline.
     
-As a consequence of supporting calls to methods directly, a 'Commands' class should only define methods.    
+As a consequence of supporting calls to methods directly, a 'Commands' class could/should only define methods.    
 Those methods would be directly related to the operations you intend to make available at commandline level.   
 
-In order to parse and execute your args commands you need to call CommandLine.Instance.Parse<Commands>( args )
-where 'Commands' is the Commands class.
+You can then execute your commands like this:
 
 ````c#
     static void Main( string[] args )
     {
         //Creates a new instance of type UserInfo and writes on it
-        var userInfo = CommandLine.Instance.Parse<UserInfo>( args );
+        var userInfo = CommandLine.Instance.Parse<Commands>( args );
     }
     
-    public class UserInfo
+    public class Commands
     {
-        ...
+        public void Open(string path){...}
+        public void Quit(){...}
     }
 ````
     
-You can work with the same instance preserving state.
-(Subsequent calls write on the same instance instead of creating a new one each time)
+You can work with the same 'Commands' class instance preserving state.    
+(Subsequent calls from commandline write on the same Commands instance instead of creating a new one each time)
+
+This can be particularly useful if working with properties.
 
 ````c#
     static void Main( string[] args )
@@ -125,13 +127,12 @@ To take full advantage of the features provided by UltraMapper.Command Line, a n
   - <b>Collections of complex types</b> are supported, recursively, without limits     
   example: --sum [ (a b) (c d) (e f) ]    
   
-  - Parameters can be specified indicating the param name.
-    Named params must appear after non-named params.
-    Non-named params must be provided in a exact order.
-    The default order is your class' members definition order.
-    You can override the definition order by setting the property 'Order' via the 'OptionAttribute' of each member.
+  - Parameters can be specified indicating the param name.    
+    Named params must appear after non-named params.    
+    Non-named params must be provided in a exact order.    
+    The default order is your class' members definition order.    
+    You can override the definition order by setting the property 'Order' via the 'OptionAttribute' of each member.    
   
-
 
 ## Set property
   
@@ -148,7 +149,7 @@ To take full advantage of the features provided by UltraMapper.Command Line, a n
       {
           public string Name { get; set; }
           public int Age { get; set; }
-          public bool IsMarried { get; set; }
+          public bool IsEmployed { get; set; }
 
           public class BankAccountInfo
           {
@@ -158,35 +159,26 @@ To take full advantage of the features provided by UltraMapper.Command Line, a n
           public BankAccountInfo BankAccount { get; set; }
       }
 ````
-         
-You can set multiple properties with a single commandline just by separating each command with a whitespace like this:    
-    --name "John Smith" --age 26 --ismarried --bankaccount (aa5500001123 1500,50)
-     
-You can also set individual properties like this:        
-    --name "John Smith"
-    --age 26    
-    --ismarried 
-    --bankaccount (aa5500001123 1500,50)
-    
+            
 ### Bool properties
 
 Bool propeties are special: if you want to set a boolean property to 'true', you can omit to write 'true' as value
 
 example:
 
-    --isMarried true   
+    --isEmployed true   
     
 is equivalent to   
 
-    --isMarried
+    --IsEmployed
 
     
 ## Method call
 
-Other than setting properties, UltraMapper.CommandLine also allows you to call methods directly.
+Other than setting properties, UltraMapper.CommandLine also allows you to call methods.
 
-Methods can be called directly only if void, non abstract, non generic.    
-For security reasons only methods defined at Commands class level can be called directly.
+Methods can be called only if returning void, non abstract, non generic.    
+For security reasons only methods defined at Commands class level can be called.
 
 ````c#
     public class Commands
@@ -206,8 +198,8 @@ For security reasons only methods defined at Commands class level can be called 
     }
 ````
     
- If a method takes too many parameters as input and you want to organize them in a better way
- you can define a new class and work with it. Complex types and collections of comple types are fully supported.
+ Complex types and collections of complex types are fully supported.
+ You can organize your parameters optimally.
  
 ````c#
     public class Commands
@@ -280,31 +272,10 @@ For security reasons only methods defined at Commands class level can be called 
         //Open method gets executed on parse
         AutoParser.Instance.Parse<Commands>( args );      
 
-- All of the previous features combined:
-
-        public class Commands
-        {
-            public class MoveCommand
-            {
-                public string From { get; set; }
-                public string To { get; set; }
-            }
-
-            public void MoveAndOpen( MoveCommand move, IEnumerable<string> openPaths ){ ... }
-        }
-
-        var args = "--open [C:\ C:\subfolder1 C:\subfolder2]";   
-        //Open method gets executed on parse
-        AutoParser.Instance.Parse<Commands>( args );      
 
 ## OptionAttribute
 
 
-
-## Provide your very own syntax!
-You can provide and use a new syntax along with UltraMapper.CommandLine by implementing ICommandParser.
-A few rules apply to it. Read more here.
-    
 ## --help command and IHelpProvider:
 If you manually define a help command in your commands class, it will be invoked when invoking --help
 
