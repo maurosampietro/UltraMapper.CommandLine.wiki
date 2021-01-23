@@ -23,15 +23,14 @@ Example:
     }
 ````    
     
-You can set properties and call methods taking as arguments as many parameters as you want, 
-built-in types (eg: bool, int, double, string, etc..), complex user defined types (eg: your classes)
-and collections of built-in and user-defined types.
+You can set properties and call methods taking as arguments **primitive **and **built-in types** (eg: bool, int, double, string, etc..) 
+and **complex-types** such as **collections **and **user-defined types**.
 
 UltraMapper.CommandLine is powered by UltraMapper which uses Expressions to <b>generate the code</b> needed to deal with your commands, instead of Reflection, to guarantee good performances.
 
 ## Getting started
 
-All of the examples use the default built-in syntax. Read more about the syntax here.
+All of the examples use the [default built-in syntax](https://github.com/maurosampietro/UltraMapper.CommandLine/wiki#default-parser-syntax).
 
 ### Commands class
 
