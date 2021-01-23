@@ -22,7 +22,7 @@ Example:
     }
 ````    
     
-UltraMapper.CommandLine is powered by UltraMapper which uses Expressions to <b>generate the code</b> needed to deal with your commands, instead of Reflection, to guarantee good performances.
+UltraMapper.CommandLine is powered by UltraMapper which uses Expressions, to <b>generate the code</b> needed to deal with your commands, in order to guarantee good performances.
 
 ## Getting started
 
