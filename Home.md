@@ -6,8 +6,7 @@ Both **properties** and **methods** defined in a 'Commands' class can be called/
 
 Example:
     
-````c#
-    
+````c#    
     static void Main( string[] args )
     {
         CommandLine.Instance.Parse<Commands>( args );
