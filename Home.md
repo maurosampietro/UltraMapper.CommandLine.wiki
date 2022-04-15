@@ -247,6 +247,7 @@ For security reasons only methods defined at Commands class level can be called.
 
   - The ability to invoke a method directly:
 
+````c#
         public class Commands
         {
             public void Move( string from, string to ){ ... }
@@ -255,10 +256,12 @@ For security reasons only methods defined at Commands class level can be called.
         var args = "--move C:\text.txt C:\subfolder\text.txt";   
         //Move method gets executed on parse
         AutoParser.Instance.Parse<Commands>( args );       
+````
 
   - Map values to complex types, instantiating null instances.
     No hierarchy limits in depth.
 
+````c#
         public class Commands
         {
             public class MoveCommand
@@ -274,12 +277,13 @@ For security reasons only methods defined at Commands class level can be called.
         var parsedObj = AutoParser.Instance.Parse<Commands>( args );       
         Assert.IsTrue( parsedObj.Move.From = "C:\text.txt" );
         Assert.IsTrue( parsedObj.Move.To = "C:\subfolder\text.txt" );
-      
+````   
+
       Complex types support make UltraMapper.CommandLine especially useful when trying to organize
       a non trivial number of parameters in a natural way.
       
 - Array and IEnumerable support
-
+````c#
         public class Commands
         {
             public void Open( IEnumerable<string> paths ){ ... }
@@ -288,7 +292,7 @@ For security reasons only methods defined at Commands class level can be called.
         var args = "--open [C:\ C:\subfolder1 C:\subfolder2]";   
         //Open method gets executed on parse
         AutoParser.Instance.Parse<Commands>( args );      
-
+````
 
 ## OptionAttribute
 
